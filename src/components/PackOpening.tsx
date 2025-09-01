@@ -4,6 +4,7 @@ import { Card as CardComponent } from './Card';
 import { Button } from './ui/button';
 import { Card as CardType, Pack, PackOpeningResult } from '../types/game';
 import { useGameStore } from '../store/gameStore';
+import { useSounds } from '../hooks/useSounds';
 import { X, RotateCcw } from 'lucide-react';
 
 interface PackOpeningProps {
@@ -16,28 +17,35 @@ export function PackOpening({ pack, result, onClose }: PackOpeningProps) {
   const [stage, setStage] = useState<'pack' | 'revealing' | 'revealed'>('pack');
   const [revealedCards, setRevealedCards] = useState<CardType[]>([]);
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
-  const soundEnabled = useGameStore((state) => state.soundEnabled);
+  const { playPackShake, playCardFlip, playRareReveal, playLegendaryHit } = useSounds();
 
   // Auto-start the opening sequence
   useEffect(() => {
+    // Play pack shake sound when component mounts
+    playPackShake();
+    
     const timer = setTimeout(() => {
       setStage('revealing');
     }, 1500);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [playPackShake]);
 
   // Reveal cards one by one
   useEffect(() => {
     if (stage === 'revealing' && currentCardIndex < result.cards.length) {
       const timer = setTimeout(() => {
-        setRevealedCards(prev => [...prev, result.cards[currentCardIndex]]);
+        const currentCard = result.cards[currentCardIndex];
+        setRevealedCards(prev => [...prev, currentCard]);
         setCurrentCardIndex(prev => prev + 1);
         
-        // Play sound effect (placeholder)
-        if (soundEnabled) {
-          // TODO: Add actual sound effects
-          console.log('Card reveal sound');
+        // Play appropriate sound based on card rarity
+        if (currentCard.rarity === 'legendary') {
+          playLegendaryHit();
+        } else if (currentCard.rarity === 'epic') {
+          playRareReveal();
+        } else {
+          playCardFlip();
         }
 
         // Check if this was the last card
@@ -48,7 +56,7 @@ export function PackOpening({ pack, result, onClose }: PackOpeningProps) {
 
       return () => clearTimeout(timer);
     }
-  }, [stage, currentCardIndex, result.cards.length, soundEnabled]);
+  }, [stage, currentCardIndex, result.cards.length, playCardFlip, playRareReveal, playLegendaryHit]);
 
   const packMotion = {
     initial: { scale: 1, rotateY: 0 },

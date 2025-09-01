@@ -4,6 +4,7 @@ import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { Coins, Info } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { useSounds } from '../hooks/useSounds';
 import {
   Tooltip,
   TooltipContent,
@@ -31,6 +32,14 @@ const packDescriptions = {
 };
 
 export function PackCard({ pack, onBuy, canAfford, isShaking = false }: PackCardProps) {
+  const { playButtonClick } = useSounds();
+
+  const handleBuy = () => {
+    if (canAfford) {
+      playButtonClick();
+      onBuy(pack);
+    }
+  };
   return (
     <TooltipProvider>
       <motion.div
@@ -127,7 +136,7 @@ export function PackCard({ pack, onBuy, canAfford, isShaking = false }: PackCard
             </div>
             
             <Button 
-              onClick={() => onBuy(pack)}
+              onClick={handleBuy}
               disabled={!canAfford}
               className={cn(
                 'w-full font-semibold',

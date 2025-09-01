@@ -3,6 +3,7 @@ import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { Coins, Volume2, VolumeX, Package } from 'lucide-react';
 import { useGameStore } from '../store/gameStore';
+import { useSounds } from '../hooks/useSounds';
 import { cn } from '../lib/utils';
 
 interface GameHeaderProps {
@@ -11,6 +12,17 @@ interface GameHeaderProps {
 
 export function GameHeader({ onShowInventory }: GameHeaderProps) {
   const { coins, soundEnabled, toggleSound, getCardCount } = useGameStore();
+  const { playButtonClick } = useSounds();
+
+  const handleInventoryClick = () => {
+    playButtonClick();
+    onShowInventory();
+  };
+
+  const handleSoundToggle = () => {
+    playButtonClick();
+    toggleSound();
+  };
 
   return (
     <motion.header 
@@ -46,7 +58,7 @@ export function GameHeader({ onShowInventory }: GameHeaderProps) {
           {/* Inventory button */}
           <Button 
             variant="outline" 
-            onClick={onShowInventory}
+            onClick={handleInventoryClick}
             className="relative"
           >
             <Package className="w-4 h-4 mr-2" />
@@ -65,7 +77,7 @@ export function GameHeader({ onShowInventory }: GameHeaderProps) {
           <Button
             variant="ghost"
             size="sm"
-            onClick={toggleSound}
+            onClick={handleSoundToggle}
             className={cn(
               'w-10 h-10 p-0',
               soundEnabled ? 'text-primary' : 'text-muted-foreground'
