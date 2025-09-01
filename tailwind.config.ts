@@ -52,6 +52,36 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
+				// Cricket Pack Tiers
+				bronze: {
+					DEFAULT: 'hsl(var(--bronze))',
+					glow: 'hsl(var(--bronze-glow))'
+				},
+				silver: {
+					DEFAULT: 'hsl(var(--silver))',
+					glow: 'hsl(var(--silver-glow))'
+				},
+				gold: {
+					DEFAULT: 'hsl(var(--gold))',
+					glow: 'hsl(var(--gold-glow))'
+				},
+				// Card Rarities
+				common: {
+					DEFAULT: 'hsl(var(--common))',
+					glow: 'hsl(var(--common-glow))'
+				},
+				rare: {
+					DEFAULT: 'hsl(var(--rare))',
+					glow: 'hsl(var(--rare-glow))'
+				},
+				epic: {
+					DEFAULT: 'hsl(var(--epic))',
+					glow: 'hsl(var(--epic-glow))'
+				},
+				legendary: {
+					DEFAULT: 'hsl(var(--legendary))',
+					glow: 'hsl(var(--legendary-glow))'
+				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
@@ -88,7 +118,13 @@ export default {
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
+				'accordion-up': 'accordion-up 0.2s ease-out',
+				'pack-shake': 'packShake 0.5s ease-in-out infinite alternate',
+				'pack-glow': 'packGlow 2s ease-in-out infinite alternate',
+				'card-reveal': 'cardReveal 0.6s ease-out forwards',
+				'sparkle': 'sparkle 1s ease-in-out infinite',
+				'bounce-slow': 'bounce 1s infinite',
+				'pulse-slow': 'pulse 2s ease-in-out infinite'
 			}
 		}
 	},
